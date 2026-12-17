@@ -1,10 +1,10 @@
-import {animals,avatar,icon} from './visuals.js?v=c66b516716'
+import {animals,avatar,icon} from './visuals.js?v=63ea5cdda6'
 
 const resultNames={win:'获胜',loss:'落败',draw:'平局',other:'完成'}
 const coin=icon('balance',20)
-const names={gomoku:'五子棋',draw:'你画我猜',poker:'德州扑克'}
+const names={gomoku:'五子棋',draw:'你画我猜',poker:'德州扑克',landlord:'斗地主'}
 const ranks={wealth:'财富榜',weekly:'周收益榜',wins:'胜场榜'}
-const rankNote={wealth:'按摸鱼币总余额排名，包含已锁定的部分。',weekly:'从北京时间本周一零点起，按游戏净收益排名。不计注册、每日福利和改名支出。',wins:'按三款游戏的累计胜场排名，德州每个系列只算一场。'}
+const rankNote={wealth:'按摸鱼币总余额排名，包含已锁定的部分。',weekly:'从北京时间本周一零点起，按游戏净收益排名。不计注册、每日福利和改名支出。',wins:'按多人游戏累计胜场排名，德州每个系列只算一场。'}
 const number=n=>Number(n).toLocaleString('zh-CN')
 const stamp=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
 const randomName=i=>animals[i]+String(1000+Math.floor(Math.random()*9000))

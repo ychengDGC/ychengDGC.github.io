@@ -1,11 +1,12 @@
-import {icon,avatar,ticket} from './visuals.js?v=c66b516716'
-import * as gomoku from './gomoku.js?v=c66b516716'
-import * as draw from './draw.js?v=c66b516716'
-import * as poker from './poker.js?v=c66b516716'
-import {installWorkView} from './work.js?v=c66b516716'
-import {API_URL} from './config.js?v=c66b516716'
-import {showCatalog,playSky,skyHelp} from './solo.js?v=c66b516716'
-import {accountViews,signed} from './account.js?v=c66b516716'
+import {icon,avatar,ticket} from './visuals.js?v=63ea5cdda6'
+import * as gomoku from './gomoku.js?v=63ea5cdda6'
+import * as draw from './draw.js?v=63ea5cdda6'
+import * as landlord from './landlord.js?v=63ea5cdda6'
+import * as poker from './poker.js?v=63ea5cdda6'
+import {installWorkView} from './work.js?v=63ea5cdda6'
+import {API_URL} from './config.js?v=63ea5cdda6'
+import {showCatalog,playSky,skyHelp} from './solo.js?v=63ea5cdda6'
+import {accountViews,signed} from './account.js?v=63ea5cdda6'
 
 const gameBase = new URL('./', import.meta.url)
 function roomURL(code){
@@ -30,7 +31,17 @@ const games={
     '普通局每人 1,000 筹码，盲注 5 / 10，输光即淘汰，不补筹码。系列结束时只看总筹码，最高得 2 币，最低扣 2 币。并列同奖罚，全员同分不增减。',
     '积分局至少 10 币，盲注 1 / 2。开局锁定个人全部余额，按最终净输赢结算，可能清零。',
     '中途退出自动弃牌，已下注不退。已全下的牌仍参与本手摊牌。普通局中途离场不能获胜，积分局按实际盈亏结算。'
-  ]}
+  ]},
+  landlord:{title:'斗地主',module:landlord,seats:'3',min:3,max:3,desc:'三人对战，6 轮比总分。',rules:[
+    '每场固定 6 轮，三人开局。每轮每人 17 张牌，另留 3 张底牌。轮流叫 1 至 3 分或不叫，后叫必须更高。叫到 3 分直接成为地主，全员不叫重发一次，再次无人叫分则由首家以 1 分当地主。',
+    '地主收下 3 张底牌并先出牌。农民两人组队，任意一人先出完，所在一方获胜。连续两人不出，上一位出牌者重新领出。',
+    '牌点由小到大为 3、4、5、6、7、8、9、10、J、Q、K、A、2、小王、大王。跟牌须同牌型、同张数且比上家大。炸弹能压普通牌，王炸最大。',
+    '支持单张、对子、三张、三带一、三带一对、顺子、连对、飞机及带单或带对、四带两单或两对。顺子至少 5 张，连对至少 3 对，飞机至少 2 组，均不能包含 2 或王。',
+    '点击或滑过手牌选牌，重复点提示可以切换出法。每回合 30 秒。超时自动不叫或不出，必须领出时自动出牌。',
+    '每轮以叫分为底分。炸弹、王炸、春天或反春各翻倍一次。两位农民各得或失底分乘倍数，地主得失为单个农民的两倍，三人合计为零。',
+    '前 5 轮只累加牌局分，第 6 轮结束后按个人总分排名。最高分 +2 币，最低分 −2 币，中间名次不变。并列同奖罚，三人同分不增减，余额最低为 0。',
+    '每轮结束后自动发下一轮。中途退出或断线超过 120 秒将托管至本场结束，仍按总分结算。全员离席则解散，本场不结算。'
+  ],reward:'固定 6 轮，按个人总分结算。最高 +2 币，最低 −2 币，三人同分不变。'}
 }
 const $=s=>document.querySelector(s)
 const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
@@ -128,7 +139,7 @@ function help(type=room?.type){
   if(solo)return popup('云端蹦蹦怎么玩',skyHelp,true)
   const mode=games[type]
   popup(mode?mode.title+'怎么玩':'怎么玩？',`<div class="instructions">
-  ${mode?mode.rules.map(t=>'<p>'+t+'</p>').join(''):`<h3>开房和加入</h3><p>登录后选择游戏创建房间。把邀请链接或 4 位房间号发给同事，凑齐至少两人后由房主开始。</p>
+  ${mode?mode.rules.map(t=>'<p>'+t+'</p>').join(''):`<h3>开房和加入</h3><p>登录后选择游戏创建房间。把邀请链接或 4 位房间号发给同事，斗地主需 3 人，其他游戏至少 2 人，由房主开始。</p>
     <div class="rulelist">${Object.entries(games).map(([k,v])=>`<button class="light" data-op="rule" data-game="${k}">${v.title}</button>`).join('')}</div>`}
   ${mode?'':'<h3>单人小游戏</h3><p>登录后切换到单人小游戏，选择游戏即可开始。个人最佳成绩随账号保存，不影响摸鱼币。单人游戏切到工作表时会暂停。</p>'}
   <h3>摸鱼币</h3><p>${promo}</p>
@@ -354,6 +365,7 @@ function leave(){
   if(!room||working)return
   const {status,type,mode,round}=room
   const description=status!=='playing'?'离开后会让出席位，最后一人离开时房间自动关闭。':
+    type==='landlord'?'退出后将由系统托管，无法重新入座。第 6 轮后仍按个人总分结算，最多扣 2 币。结算前无法加入新房间。若全员离席，本场解散，不结算。':
     type==='poker'?
       '退出会自动弃牌，已下注不退。已全下的牌仍参与本手摊牌。'+(mode==='stake'?'已锁定的摸鱼币将在系列结束后按实际盈亏结算，可能清零。':'中途离席不能获胜。')+'请等本系列结算后再开新局。':
       type==='draw'?'中途退出按弃赛判负，扣 1 个摸鱼币，余额最低为 0。其他玩家可能继续游戏，结算后才能再开局。':'中途退出按认输处理。计分局将扣 1 个摸鱼币，余额最低为 0。'
@@ -410,7 +422,7 @@ function roomLayout(){
 const present=r=>r.players.filter(p=>!p.left)
 function waiting(){
   const {host,type,code,note,mode}=room, g=games[type],mine=host===id,players=present(room)
-  const ready=players.length>1,stake=mode==='stake'
+  const needed=(g.min||2)-players.length,ready=needed<=0,stake=mode==='stake'
   const info=type==='poker'?(stake?'盲注 1 / 2。开局锁定全部余额，按实际盈亏结算，可能清零。':'每人 1,000 筹码，盲注 5 / 10。系列最高 +2 币，最低 −2 币。'):g.reward
   $('#game').innerHTML=`<section class="waiting t-${type}">
   <div class="wait-cover"><img src="./${type}.svg" alt=""><p>房间号</p>
@@ -418,26 +430,26 @@ function waiting(){
   <button class="linkbtn" data-op="invite">${icon('link',19)}复制邀请链接</button></div>
   <div class="wait-group">
     <div class="caption"><h2>${ready?'准备开局':'等待同事加入'}</h2><span class="count">${icon('users',17)}${players.length} / ${g.max} 人</span></div>
-    <p class="hint">${note?esc(note):ready?(mine?'人到齐后，点击开始游戏。':'已入座，等房主开始游戏。'):'把房间号或邀请链接发给同事，2 人即可开局。'}</p>
+    <p class="hint">${note?esc(note):ready?(mine?'人到齐后，点击开始游戏。':'已入座，等房主开始游戏。'):type==='landlord'?'把房间号或邀请链接发给同事，3 人到齐即可开局。':'把房间号或邀请链接发给同事，2 人即可开局。'}</p>
     <div class="ac-tip ac-room-info ${stake?'ac-warn':''}">${type==='poker'?`<b>${modeLabel(room)}</b>　`:''}${info}</div>
     <div class="players">${players.map(p=>`<div class="person">${avatar(p)}<b>${esc(p.name)}</b>${p.id===id?'<small>我</small>':''}
      ${p.id===host?`<span class="host">${icon('crown',16)}房主</span>`:mine?`<button data-op="kick" data-id="${p.id}" title="移出房间" aria-label="移出${esc(p.name)}">${icon('close',16)}</button>`:''}</div>`).join('')}
      ${players.length<g.max?`<button class="person vacant" data-op="invite">${icon('plus',19)}邀请同事</button>`:''}
     </div>
-    <button class="primary full" data-op="start" ${ready&&mine?'':'disabled'}>${!mine?'等待房主开始':ready?stake?'开始积分局':'开始游戏':'还差 1 人开局'}</button>
+    <button class="primary full" data-op="start" ${ready&&mine?'':'disabled'}>${!mine?'等待房主开始':ready?stake?'开始积分局':'开始游戏':'还差 '+needed+' 人开局'}</button>
     <button class="rules" data-op="help">${icon('book',17)}玩法说明</button>
   </div></section>`
 }
 function settlement(r){
-  const stake=r.mode==='stake',ready=present(r).length>1
-  const unit=r.type==='draw'?'分':stake?'币':'筹码'
+  const stake=r.mode==='stake',ready=present(r).length>=(games[r.type].min||2)
+  const unit=['landlord','draw'].includes(r.type)?'分':stake?'币':'筹码'
   const results={win:'胜',loss:'负',draw:'平',other:'完成'}
   const summary=r.settlement
   const mine=summary?.rows.find(p=>p.id===id)
   const ranking=summary?.rows.slice().sort((a,b)=>stake?b.delta-a.delta:
-    Number(!!a.left)-Number(!!b.left)||(b.score??b.delta)-(a.score??a.delta))
+    (r.type==='landlord'?0:Number(!!a.left)-Number(!!b.left))||(b.score??b.delta)-(a.score??a.delta))
   $('#after').innerHTML=`<section class="ac-results">
-      ${summary?`<div class="ac-line"><h2>${r.type==='poker'?modeLabel(r)+'结算':'本局结算'}</h2>${mine?`<span class="ac-wallet">${icon('balance')}我 ${signed(mine.delta)} 币</span>`:''}</div>
+      ${summary?`<div class="ac-line"><h2>${r.type==='landlord'?'6 轮总排名':r.type==='poker'?modeLabel(r)+'结算':'本局结算'}</h2>${mine?`<span class="ac-wallet">${icon('balance')}我 ${signed(mine.delta)} 币</span>`:''}</div>
       <p class="ac-muted">${esc(summary.reason)}</p>
       <div class="ac-board">${ranking.map(s=>`<div class="ac-row" data-self="${s.id===id}">
         ${avatar(s)}<div><b>${esc(s.name)}</b>${s.id===id?' · 我':''}
@@ -445,7 +457,7 @@ function settlement(r){
         <span class="ac-muted">${s.score===null?results[s.result]:num(s.score)+' '+unit}</span><strong>${signed(s.delta)} 币</strong></div>`).join('')}</div>`:''}
       ${stake?'<p class="ac-note">每场积分局需重新确认风险。退出后可另开一桌。</p>':''}
       <div class="duo"><button class="light" data-op="leave">退出房间</button>
-      ${stake?'':`<button class="primary" data-op="start" ${id===r.host&&ready?'':'disabled'}>${!ready?'等待更多玩家':id===r.host?(r.type==='poker'?'再开一场':'再来一局'):'等待房主开局'}</button>`}</div>
+      ${stake?'':`<button class="primary" data-op="start" ${id===r.host&&ready?'':'disabled'}>${!ready?'等待更多玩家':id===r.host?(r.type==='landlord'?'再开 6 轮':r.type==='poker'?'再开一场':'再来一局'):'等待房主开局'}</button>`}</div>
     </section>`
 }
 function render(r){
@@ -467,7 +479,7 @@ function render(r){
     if(!game||r.round!==before?.round){
       game?.destroy();close();chime([392,523,659])
       const el=$('#game');el.innerHTML=''
-      game=games[r.type].module.mount(el,{id,esc,avatar,send:action=>send('act',{action}),toast,now});scrollTo(0,0)
+      game=games[r.type].module.mount(el,{id,esc,avatar,chime,send:action=>send('act',{action}),toast,now});scrollTo(0,0)
     }
     game.update(r)
     if(r.status==='ended'){

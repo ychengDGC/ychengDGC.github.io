@@ -1,6 +1,6 @@
-import {icon} from './visuals.js?v=c66b516716'
-import {createRun,stepRun} from './altitude.js?v=c66b516716'
-import {paintScene,coverArt,pad} from './skyart.js?v=c66b516716'
+import {icon} from './visuals.js?v=63ea5cdda6'
+import {createRun,stepRun} from './altitude.js?v=63ea5cdda6'
+import {paintScene,coverArt,pad} from './skyart.js?v=63ea5cdda6'
 
 const bestOf=(a,b)=>b.height>a.height||b.height===a.height&&b.stars>a.stars?b:a
 const rules=[['cloud','普通云','落脚后自动起跳'],['move','移动云','会左右飘动'],['boost','弹簧云','跳得更高'],['fragile','粉色云','只能踩一次']]
