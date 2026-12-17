@@ -1,4 +1,9 @@
 const icons={
+  pad:'<path d="M6 5h12c2.6 0 3 5.5 4 10.2.6 4.8-2.1 5.4-4.2 3.6L14.9 16H9.1l-2.9 2.8C4.1 20.6 1.4 20 2 15.2 3 10.5 3.4 5 6 5Z"/><path d="M6 10.5h4M8 8.5v4m7-1h.1m2.4-2.4h.1"/>',
+  back:'<path d="m10 5-7 7 7 7M3 12h18"/>',
+  play:'<path d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M8 5v14m8-14v14" stroke-width="4.2"/>',
+  star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z" fill="#ffd249" stroke="#a65d19" stroke-width="1.7"/>',
   trophy:'<path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v1q0 6 5 6M18 5h4v1q0 6-5 6M12 15v5m-5 1h10"/>',
   balance:'<circle cx="12" cy="12" r="9.5" fill="#ffd154" stroke="#9d5d1f" stroke-width="1.8"/><path d="m12 5.6 2.1 4.1 4.4.6-3.2 3.2.8 4.4L12 15.8 7.9 18l.8-4.5-3.2-3.2 4.4-.6Z" fill="#fff8c4" stroke="#b87523" stroke-width="1.35"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',

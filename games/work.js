@@ -1,4 +1,4 @@
-import {icon} from './visuals.js?v=f2f34b5428'
+import {icon} from './visuals.js?v=c66b516716'
 
 // Local example data. Nothing in this view is sent to the room service.
 const tasks=[

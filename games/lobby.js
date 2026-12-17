@@ -1,10 +1,11 @@
-import {icon,avatar,ticket} from './visuals.js?v=f2f34b5428'
-import * as gomoku from './gomoku.js?v=f2f34b5428'
-import * as draw from './draw.js?v=f2f34b5428'
-import * as poker from './poker.js?v=f2f34b5428'
-import {installWorkView} from './work.js?v=f2f34b5428'
-import {API_URL} from './config.js?v=f2f34b5428'
-import {accountViews,signed} from './account.js?v=f2f34b5428'
+import {icon,avatar,ticket} from './visuals.js?v=c66b516716'
+import * as gomoku from './gomoku.js?v=c66b516716'
+import * as draw from './draw.js?v=c66b516716'
+import * as poker from './poker.js?v=c66b516716'
+import {installWorkView} from './work.js?v=c66b516716'
+import {API_URL} from './config.js?v=c66b516716'
+import {showCatalog,playSky,skyHelp} from './solo.js?v=c66b516716'
+import {accountViews,signed} from './account.js?v=c66b516716'
 
 const gameBase = new URL('./', import.meta.url)
 function roomURL(code){
@@ -42,7 +43,7 @@ let accountTimer,dayTimer
 let sound=get('localStorage','myclub.sound')??true
 
 let audio
-function wake(){if(sound)try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch{}}
+function wake(){if(sound)try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}}
 function chime(notes=[523,659]){
   if(!sound||!audio||work.active)return
   try{notes.forEach((hz,i)=>{
@@ -61,10 +62,12 @@ root.innerHTML=`<header class="bar"><div class="bar-inner">
   <div role="status" class="toast" hidden></div>`
 const main=$('main'),pop=$('#popup')
 let room=null,id=null,game=null,offset=0,lastGood=0,epoch=0,queue=Promise.resolve(),timer,toastTimer,joining=false,working=false
+let solo=null,soloBusy=false
 const work=installWorkView(()=>{
   // Stop any queued chimes and end a pen stroke without leaving the room.
   if(audio){audio.close().catch(()=>{});audio=null}
   game?.finishStroke?.()
+  solo?.pause?.()
 },()=>{wake();schedule(0)})
 const now=()=>Date.now()+offset
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),i=>i.toString(16).padStart(2,'0')).join('')
@@ -112,6 +115,7 @@ pop.onclose=()=>{
 function close(){if(pop.open)pop.close()}
 function popup(title,html,wide=false){
   if(work.active)return false
+  solo?.pause?.()
   const t=$('.toast');if(t&&pop.contains(t))root.append(t)
   pop.classList.toggle('acc-wide',wide)
   pop.innerHTML=`<div class="pop-head"><h2 id="pop-title">${title}</h2><button class="roundbtn" data-op="close" aria-label="关闭">${icon('close')}</button></div>${html}`
@@ -121,12 +125,14 @@ function popup(title,html,wide=false){
   return true
 }
 function help(type=room?.type){
+  if(solo)return popup('云端蹦蹦怎么玩',skyHelp,true)
   const mode=games[type]
   popup(mode?mode.title+'怎么玩':'怎么玩？',`<div class="instructions">
   ${mode?mode.rules.map(t=>'<p>'+t+'</p>').join(''):`<h3>开房和加入</h3><p>登录后选择游戏创建房间。把邀请链接或 4 位房间号发给同事，凑齐至少两人后由房主开始。</p>
     <div class="rulelist">${Object.entries(games).map(([k,v])=>`<button class="light" data-op="rule" data-game="${k}">${v.title}</button>`).join('')}</div>`}
+  ${mode?'':'<h3>单人小游戏</h3><p>登录后切换到单人小游戏，选择游戏即可开始。个人最佳成绩随账号保存，不影响摸鱼币。单人游戏切到工作表时会暂停。</p>'}
   <h3>摸鱼币</h3><p>${promo}</p>
-  <h3>老板键</h3><p>按 F2 或点右上角的公文包切换到项目进度表。再按一次返回。切换时游戏静音，对局和倒计时继续。</p>
+  <h3>老板键</h3><p>按 F2 或点右上角的公文包切换到项目进度表。再按一次返回。切换时游戏静音，多人对局和倒计时继续。</p>
   <p class="fine">${disconnect} 知道房间号的人能加入尚未开局且有空位的房间。请勿填写敏感信息。</p></div>`,true)
 }
 function requireLogin(action){
@@ -202,12 +208,87 @@ async function joinRoom(code){
   finally{if(!opening)busy(false)}
 }
 
+function header(single){
+  return `<div class="hero">
+  <h1><svg viewBox="0 0 65 45" width="62" height="43" aria-hidden="true"><path d="M5 32Q21 2 34 11C44 18 23 34 21 23C19 14 39 10 57 29" fill="none" stroke="#8f77ec" stroke-width="4" stroke-linecap="round"/></svg>今天玩什么<span>？</span><svg viewBox="0 0 54 48" width="49" height="45" aria-hidden="true"><path d="M25 4 32 17 47 18 37 29 40 44 25 37 13 45 14 30 3 20 18 17Z" stroke="#332c4b" stroke-width="3.6" fill="#ffcf4c" stroke-linejoin="round" transform="rotate(13 25 24)"/></svg></h1>
+  </div>
+  <nav class="game-tabs" aria-label="游戏分类">
+    <button type="button" aria-pressed="${!single}" data-op="multi">${icon('users',21)}多人房间</button>
+    <button type="button" aria-pressed="${single}" data-op="solo">${icon('pad',22)}单人小游戏</button>
+  </nav>`
+}
+function endSolo(){
+  const active=solo
+  solo=null
+  active?.destroy?.()
+  if(active)work.setGameTitle('摸鱼俱乐部 · 办公室小游戏')
+}
+function multiplayer(){
+  if(room||joining||!solo)return
+  endSolo()
+  lobby(/^\d{4}$/.test(code||'')&&location.search?code:'')
+  scrollTo(0,0)
+}
+function bestKey(){return 'myclub.sky.'+user.id}
+const better=(a,b)=>a.height>b.height||(a.height===b.height&&a.stars>b.stars)
+function updateBest(result){
+  if(!user||!result)return
+  const previous=get('localStorage',bestKey())
+  if(!Number.isSafeInteger(previous?.height)||!Number.isSafeInteger(previous?.stars)||better(result,previous))set('localStorage',bestKey(),result)
+  solo?.updateBest?.(result)
+}
+async function openSolo(){
+  if(soloBusy||joining||room||work.active||!user)return
+  if(solo)return
+  const uid=user.id
+  const btn=$('[data-op="solo"]')
+  soloBusy=true
+  if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true')}
+  try{
+    const {best}=await post({op:'soloBest'})
+    if(user?.id!==uid||work.active||room||joining||pop.open)return
+    clearTimeout(accountTimer)
+    const saved=get('localStorage',bestKey())
+    const valid=Number.isSafeInteger(saved?.height)&&Number.isSafeInteger(saved?.stars)&&saved.height>=0&&saved.stars>=0
+    const personal=valid&&better(saved,best)?saved:best
+    catalog(personal)
+    updateBest(personal)
+    if(personal!==best)saveBest(personal)
+  }catch(e){toast(e.status?e.message:'未能载入单人游戏，请重试')}
+  finally{soloBusy=false;if(btn){btn.disabled=false;btn.removeAttribute('aria-busy')}}
+}
+async function saveBest(score){
+  if(!user)return
+  const uid=user.id
+  updateBest(score)
+  try{
+    const result=await post({op:'soloSave',height:score.height,stars:score.stars})
+    if(user?.id===uid)updateBest(result.best)
+  }catch(e){
+    if(user?.id===uid&&!work.active)toast('已暂存到本机，下次打开单人小游戏时同步')
+  }
+}
+function catalog(best){
+  if(!user)return
+  endSolo()
+  main.className='home solo-home'
+  main.innerHTML=header(true)+'<section id="solo-list" aria-label="单人小游戏"></section>'
+  solo=showCatalog($('#solo-list'),best,startSky)
+  work.setGameTitle('单人小游戏 · 摸鱼俱乐部')
+  scrollTo(0,0)
+}
+function startSky(best){
+  if(!user||room||!solo||solo.playing||work.active)return
+  endSolo()
+  work.setGameTitle('云端蹦蹦 · 摸鱼俱乐部')
+  solo=playSky(main,{best,chime,wake,onBest:saveBest,back:catalog})
+  scrollTo(0,0)
+}
 function lobby(code=''){
   tools()
   main.className='home'
-  main.innerHTML=`<section id="ac-resume" hidden aria-live="polite"></section><div class="hero">
-  <h1><svg viewBox="0 0 65 45" width="62" height="43" aria-hidden="true"><path d="M5 32Q21 2 34 11C44 18 23 34 21 23C19 14 39 10 57 29" fill="none" stroke="#8f77ec" stroke-width="4" stroke-linecap="round"/></svg>今天玩什么<span>？</span><svg viewBox="0 0 54 48" width="49" height="45" aria-hidden="true"><path d="M25 4 32 17 47 18 37 29 40 44 25 37 13 45 14 30 3 20 18 17Z" stroke="#332c4b" stroke-width="3.6" fill="#ffcf4c" stroke-linejoin="round" transform="rotate(13 25 24)"/></svg></h1>
-  </div><section class="shelf" aria-label="选择游戏">
+  main.innerHTML=`<section id="ac-resume" hidden aria-live="polite"></section>${header(false)}
+  <section class="shelf" aria-label="选择游戏">
     ${Object.entries(games).map(([k,v])=>`<article class="tile t-${k}">
         <button class="art" data-op="create" data-game="${k}" aria-label="创建${v.title}房间" tabindex="-1"><img src="./${k}.svg" alt=""></button>
         <div class="details"><div class="caption"><h2>${v.title}<button data-op="rule" data-game="${k}" title="${v.title}玩法" aria-label="${v.title}玩法">${icon("help",17)}</button></h2><span class="count">${icon('users',17)}${v.seats} 人</span></div>
@@ -305,7 +386,7 @@ function logout(){
   clearTimeout(accountTimer);clearTimeout(dayTimer)
   set('localStorage',authKey,null)
   if(room)reset()
-  else{close();tools()}
+  else{close();multiplayer();tools()}
 }
 function lostRoom(e){
   const code=room?.code
@@ -497,7 +578,7 @@ function resume(after=false,silent=false){
   return enter({op:'poll',code},after,silent)
 }
 async function enter(payload,after=false,silent=false){
-  if(joining||room||!user)return
+  if(joining||room||!user||solo)return
   opening=true;busy(true)
   const stamp=epoch
   const restore=payload.op==='poll'
@@ -534,7 +615,9 @@ root.addEventListener('click',e=>{
   if(op==='rule')help(b.dataset.game)
   if(op==='close')close()
   if(op==='create')createGame(b.dataset.game)
-  if(op==='home')room?leave():scrollTo({top:0,behavior:'smooth'})
+  if(op==='solo'&&!solo&&!joining&&!room)requireLogin(openSolo)
+  if(op==='multi'&&solo)multiplayer()
+  if(op==='home')room?leave():solo?multiplayer():scrollTo({top:0,behavior:'smooth'})
   if(op==='resume'||op==='resume-leave')resume(op==='resume-leave')
   if(op==='retry'){if(room)schedule(0);else refresh()}
   if(!room)return
@@ -562,7 +645,7 @@ window.addEventListener('storage',e=>{
   if(replacement===token)return
   token=replacement;user=null;accountVersion=0;blockedCode=null
   if(room)reset()
-  else{close();tools()}
+  else{close();multiplayer();tools()}
   if(token)refresh()
   else toast('已在其他标签页退出登录')
 })

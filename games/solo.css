@@ -1,0 +1,114 @@
+/* Mode switch belongs to the lobby. Invitations retain the room-number field. */
+.home{padding-top:clamp(24px,4.6vh,68px)}
+.hero{margin-bottom:19px}
+.game-tabs,.game-tabs button,.sky-tag,.sky-note,.sky-bestline,.sky-keys,.sky-top,.sky-record,.sky-hud,.sky-stars,.sky-score,.sky-clouds div{display:flex;align-items:center}
+.game-tabs{align-self:center;gap:5px;background:#ece9f7;padding:5px;border:1px solid #e2deef;border-radius:18px;margin-bottom:clamp(21px,3.25vh,36px)}
+.game-tabs button{gap:8px;justify-content:center;min-width:158px;height:43px;padding:0 18px;font-size:16px;font-weight:750;color:#68617e;border-radius:13px;transition:color .2s,background .2s}
+.game-tabs button:hover{color:var(--purple)}
+.game-tabs [aria-pressed=true]{background:white;color:#6240e6;box-shadow:0 2px 4px #44327726}
+.game-tabs [aria-busy=true]{opacity:.6}
+.solo-home{padding-bottom:24px}
+.sky-cover{border:1px solid #e5e2ef;background:white;box-shadow:var(--shadow);display:grid;grid-template-columns:43% 57%;overflow:hidden;border-radius:28px;align-items:stretch}
+.sky-copy{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(25px,4.3vw,52px);padding-right:18px}
+.sky-art{grid-area:1/2;background:#fff9e7;overflow:hidden;display:block;position:relative}
+.sky-art canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .28s}
+.sky-art:hover canvas{transform:scale(1.03)}
+.sky-tag{gap:6px;background:#eee9ff;color:#5b40ba;border-radius:11px;font-size:14px;font-weight:750;padding:6px 11px}
+.sky-copy h2{font-size:clamp(33px,3.6vw,45px);font-weight:900;-webkit-text-stroke:.5px;letter-spacing:.04em;line-height:1.24;margin:17px 0 10px}
+.sky-copy p,.sky-guide p{color:#676581;font-size:16px;line-height:1.7}
+.sky-bestline{gap:7px;font-size:15px;font-weight:650;color:#726d80;margin:21px 0 28px;flex-wrap:wrap}
+.sky-bestline svg,.sky-record svg{color:#c4761a}
+.sky-bestline strong{color:var(--ink);font-size:16px}
+.sky-start{width:min(240px,100%);height:50px}
+.sky-note{gap:6px;justify-content:center;font-size:14px;color:#716e89;margin:26px auto}
+.sky-play{--top:79px;--space:calc(100dvh - var(--top) - 92px);display:grid;grid-template-columns:minmax(0,min(456px,var(--space)*.625)) minmax(270px,304px);align-items:center;justify-content:center;gap:clamp(22px,3vw,42px);padding:12px 0 20px}
+.sky-board{width:100%;min-width:0}
+.sky-top{height:48px;justify-content:space-between;gap:8px;position:relative}
+.sky-top h1{font-weight:850;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:22px;letter-spacing:.04em}
+.sky-top button{position:relative;z-index:1}
+.sky-top .subtle{color:#5c5974}
+.sky-top .subtle:hover{color:#6948ed}
+#sky-stage{isolation:isolate;position:relative;width:100%;aspect-ratio:5/8;overflow:hidden;border:2.5px solid #393246;border-radius:24px;background:#fff9e7;box-shadow:0 5px #423758,0 12px 26px #503f8c1c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sky-canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+.sky-hud{position:absolute;top:13px;left:13px;right:13px;gap:7px;pointer-events:none}
+.sky-score,.sky-stars,#sky-pause{border:2px solid #393246;background:#fffef8;color:#302940;border-radius:14px;height:40px;gap:6px;justify-content:center;box-shadow:0 2px #393246;font-weight:800;font-variant-numeric:tabular-nums}
+.sky-score{padding:0 12px;font-size:14px}
+.sky-score strong{font-size:24px}
+.sky-stars{padding:0 10px;font-size:18px}
+#sky-pause{margin-left:auto;pointer-events:auto;width:40px;display:grid;place-items:center}
+#sky-pause:active{transform:translateY(2px);box-shadow:none}
+#sky-hint{position:absolute;bottom:4%;left:0;right:0;display:flex;justify-content:space-around;align-items:center;color:#62587d;font-size:15px;font-weight:750;pointer-events:none}
+.sky-mask{position:absolute;inset:0;background:#40365c50;display:grid;place-items:center;padding:14px}
+.sky-modal{text-align:center;width:min(286px,100%);padding:24px;border:2px solid var(--ink);border-radius:24px;box-shadow:0 5px var(--ink);background:#fffef8}
+.sky-emblem{display:grid;place-items:center;border-radius:50%;margin:0 auto 10px;color:#734514;background:#ffdb70;border:2px solid #3b3041;width:52px;height:52px;transform:rotate(-9deg)}
+.sky-modal h2{font-size:25px;font-weight:900}
+.sky-modal p{font-weight:800;font-size:20px;color:#6745d3;margin-top:10px}
+.sky-status{margin:6px auto 22px;font-size:14px;color:var(--muted)}
+.sky-modal button{width:100%}
+.sky-exit{font-size:15px;font-weight:650;color:#605b7b;margin:19px 0 0}
+.sky-guide{display:grid;gap:18px;padding-top:48px}
+.sky-guide section,.sky-record{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:20px 22px;border-radius:22px}
+.sky-record{font-weight:750;gap:8px;padding-block:14px}
+.sky-record strong{white-space:nowrap;color:#6745d3;margin-left:auto}
+.sky-record b{font-size:24px}
+.sky-guide h2{font-size:19px;font-weight:850}
+.sky-guide p{font-size:15px;line-height:1.6;margin:8px 0 13px}
+.sky-keys{gap:5px;margin-top:9px}
+.sky-keys kbd{font-family:inherit;font-weight:750;font-size:14px;line-height:26px;text-align:center;min-width:28px;padding:0 6px;background:#f7f6fc;color:#504b6b;border:1px solid #dcd9eb;border-radius:7px;box-shadow:0 2px #dcd9eb}
+.sky-keys small,.sky-keys span,.sky-clouds span{color:#6a6383;font-size:14px}
+.sky-keys span,.sky-clouds span{margin-left:auto;white-space:nowrap}
+.sky-clouds div{gap:9px;margin-top:10px;font-size:15px}
+.sky-clouds canvas{width:58px;height:auto}
+.sky-touch{display:none}
+@media(min-width:761px) and (max-height:790px){
+ .home{padding-top:22px}.hero{margin-bottom:12px}.game-tabs{margin-bottom:18px}.game-tabs button{height:39px}
+ .sky-play{--top:69px;padding:5px 0 17px;--space:calc(100dvh - var(--top) - 70px)}
+ .sky-top{height:42px}.sky-top h1{font-size:19px}
+ .sky-guide{gap:12px;padding-top:34px}.sky-guide section{padding-block:15px}
+ .sky-record{padding-block:10px}
+}
+@media(min-width:761px) and (max-height:665px){
+ .sky-play{--space:max(416px,100dvh - var(--top) - 70px)}
+ .sky-top .subtle{font-size:13px}.sky-top .subtle .ico{display:none}
+ .sky-guide{gap:10px}.sky-guide section{padding-block:11px}.sky-guide p{font-size:14px}.sky-clouds div{margin-top:6px}
+}
+@media(max-width:960px) and (min-width:761px){
+ .sky-copy{padding:25px 12px 28px 28px}.sky-copy p{font-size:15px}.sky-bestline{margin:18px 0}
+ .sky-guide section{padding-inline:15px}
+}
+@media(max-width:760px){
+ .home{padding-top:20px}.hero{margin-bottom:13px}
+ .game-tabs{margin-bottom:17px;border-radius:15px;gap:3px;padding:4px}
+ .game-tabs button{min-width:0;padding:0 16px;font-size:15px;gap:6px;height:39px;border-radius:11px}
+ .game-tabs button .ico{width:19px}
+ .sky-cover{grid-template-columns:1fr;border-radius:22px}
+ .sky-art{grid-area:auto;aspect-ratio:1.77}
+ .sky-art canvas{object-position:50% 46%}
+ .sky-copy{grid-area:auto;padding:20px 23px 24px;position:relative}
+ .sky-tag{position:absolute;right:21px;top:19px;font-size:13px;padding:5px 9px}
+ .sky-copy h2{font-size:26px;margin:0 0 7px}
+ .sky-copy p{font-size:15px}.sky-bestline{margin:14px 0 18px;font-size:14px}
+ .sky-bestline strong{font-size:14px}.sky-start{width:100%;height:43px;min-height:43px}
+ .sky-note{font-size:13px;margin-top:20px}
+ .sky-guide{display:none}
+ .sky-play{--space:calc(100dvh - 143px);display:block;padding:0 0 10px;width:100%}
+ .sky-board{margin:auto;width:min(100% - 16px, max(256px, var(--space)*.625))}
+ .sky-top{height:43px}.sky-top h1{font-size:19px}
+ .sky-top button{font-size:14px;padding:4px}
+ .sky-top .subtle .ico{display:block;margin-right:4px}
+ .sky-touch{display:block;font-size:13px;text-align:center;color:#686281;line-height:24px;padding-top:7px}
+ #sky-stage{border-radius:19px}
+}
+@media(max-width:355px){.game-tabs button{padding:0 12px}.sky-top .subtle .ico{display:none}.sky-top h1{font-size:17px}.sky-top button{font-size:13px}.sky-note{font-size:12px}}
+@media(max-height:460px) and (orientation:landscape){
+ #club:has(.sky-play) .bar{position:absolute;right:9px;z-index:1;border:0;background:none}
+ #club:has(.sky-play) .bar-inner{height:auto;margin-top:6px;width:auto}
+ #club:has(.sky-play) .bar-tools>:not(.work-key),#club:has(.sky-play) .logo{display:none}
+ .sky-play{display:block;padding-top:0;--space:calc(100dvh - 58px)}
+ .sky-board{width:max(168px, var(--space)*.625);margin:auto}
+ .sky-top{height:38px}.sky-top h1,.sky-touch,.sky-guide{display:none}
+ .sky-modal{padding:10px}.sky-emblem{display:none}.sky-status{margin-bottom:8px}
+ .sky-modal h2{font-size:19px}.sky-modal p{font-size:15px}
+ .sky-modal button{font-size:13px;min-height:33px}
+ .sky-hud{transform:scale(.78);transform-origin:top left;width:115%;left:6%;top:3%}
+}

@@ -1,4 +1,4 @@
-import {animals,avatar,icon} from './visuals.js?v=f2f34b5428'
+import {animals,avatar,icon} from './visuals.js?v=c66b516716'
 
 const resultNames={win:'获胜',loss:'落败',draw:'平局',other:'完成'}
 const coin=icon('balance',20)
