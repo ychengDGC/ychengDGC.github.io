@@ -165,7 +165,7 @@ export function mount(el, ctx) {
     if (game.result) {
       title = !game.winner ? '本局平局' : game.winner === ctx.id ? '你赢了！' : '对方获胜';
       const reason = game.result === 'draw' ? '棋盘已满' : game.result === 'resign'
-        ? sideName(game.seats.indexOf(game.winner) ^ 1) + '认输'
+        ? sideName(game.seats.indexOf(game.winner) ^ 1) + (room.settlement?.rows.some(p=>p.left) ? '离席' : '认输')
         : sideName(game.seats.indexOf(game.winner)) + '连五';
       detail = `${reason} · 共 ${n} 手`;
     } else if (game.undo) {

@@ -272,19 +272,20 @@ export function mount(el, ctx) {
     if (guessed && active) {
       notice.textContent = `猜对了！本轮 +${game.guessed[0] === me ? 3 : 2} 分，等其他人猜猜看`
     } else if (done) {
-      const best = Math.max(...game.scores)
-      const winners = players.filter((p,i) => game.scores[i] === best)
-      const result = best === 0 ? '本局无人猜中' : winners.length === 1
-        ? `${name(winners[0])} 获胜 · ${best} 分` : `${winners.length} 人并列第一 · ${best} 分`
+      const winners = room.settlement.rows.filter(p => p.result === 'win')
+      const result = !winners.length ? (Math.max(...game.scores) ? '全场同分，平局' : '本局无人猜中') :
+        winners.length === 1 ? `${name(winners[0])} 获胜 · ${winners[0].score} 分` :
+        `${winners.length} 人并列第一 · ${winners[0].score} 分`
       notice.innerHTML = icon('trophy') + result
     } else if (!active) {
-      const next = players[game.index+1]
-      notice.textContent = `${game.guessed.length === players.length-1 ? '全部猜对了' : '时间到'}，下一轮由${next.id === ctx.id ? '你' : ' ' + next.name + ' '}作画`
+      const next = players.find((p,i) => i>game.index && !p.left)
+      const why = drawer.left ? '画手已离席' : players.every((p,i)=>p.left || i===game.index || game.guessed.includes(i)) ? '全部猜对了' : '时间到'
+      notice.textContent = `${why}，下一轮由${next.id === ctx.id ? '你' : ' ' + next.name + ' '}作画`
     }
-    const order = players.map((_,i) => i).sort((a,b) => game.scores[b] - game.scores[a])
+    const order = players.map((_,i) => i).sort((a,b) => Number(players[a].left)-Number(players[b].left) || game.scores[b] - game.scores[a])
     $('.dg-ranking > div').innerHTML = order.map(i => {
       const player = players[i]
-      const tag = i === game.index ? '画手' : game.guessed.includes(i) ? '猜中' : ''
+      const tag = player.left ? '离席' : i === game.index ? '画手' : game.guessed.includes(i) ? '猜中' : ''
       const self = me === i
       return `<div class="dg-person${self ? ' dg-self' : ''}">
         <div class="dg-avatar">${ctx.avatar(player)}</div>
@@ -346,7 +347,7 @@ export function mount(el, ctx) {
         const i = pending.findIndex(action => action.receipt === game.receipt)
         if (i !== -1) pending.splice(0,i+1)
       }
-      const panelKey = [game.token,game.phase,...game.guessed].join('/')
+      const panelKey = [game.token,game.phase,...game.guessed,...room.players.map(p=>p.left)].join('/')
       if (panelKey !== lastPanel) {
         refreshPanel()
         lastPanel = panelKey
