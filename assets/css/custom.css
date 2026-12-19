@@ -16,17 +16,20 @@ html { scroll-behavior: smooth; }
 #news, #certificates { scroll-margin-top: 20px; }
 .certificate-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(148px, 18%, 180px);
+  grid-template-columns: clamp(180px, 24%, 222px) minmax(0, 1fr);
   align-items: start;
   gap: 1.2em;
 }
-.certificate-list ul { margin: 0; }
-.certificate-entry a { white-space: nowrap; }
-.certificate-thumbnail { display: block; cursor: zoom-in; }
+.certificate-list ul { margin: 0; padding-inline-start: 1.2em; }
+.certificate-entry { margin-bottom: .75em; }
+.certificate-entry:last-child { margin-bottom: 0; }
+.certificate-entry a { font-size: 1.12em; line-height: 1.45; font-weight: 700; }
+.certificate-meta { display: block; margin-top: .25em; }
+.certificate-thumbnail { display: block; width: 100%; max-width: 222px; cursor: zoom-in; }
 .certificate-thumbnail img { display: block; width: 100%; height: auto; }
 @media (max-width: 650px) {
-  .certificate-list { grid-template-columns: 1fr; gap: .5em; }
-  .certificate-thumbnail { width: min(100%, 220px); justify-self: center; }
+  .certificate-list { grid-template-columns: 1fr; gap: .9em; }
+  .certificate-thumbnail { justify-self: center; }
 }
 .site-footer { border-top: 1px solid #edf0f4; margin-top: 2.5em; padding-top: 1em; color: #7a8288; font-size: .8em; }
 a:focus-visible, button:focus-visible { outline: 2px solid #224b8d; outline-offset: 4px; }

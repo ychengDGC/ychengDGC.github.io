@@ -64,19 +64,19 @@ This review examines how endogenous retroviruses regulate development and immuni
 {% assign certificates = site.data.certificates | sort: "date" | reverse %}
 {% assign latest = certificates | first %}
 <div class="certificate-list">
+  {% if latest %}
+  <a class="certificate-thumbnail" href="{{ latest.image | relative_url }}">
+    <img src="{{ latest.thumbnail | default: latest.image | relative_url }}" alt="Enlarge the latest certificate from {{ latest.issuer | escape }} for {{ latest.course | escape }}" width="220" height="170" loading="lazy" decoding="async">
+  </a>
+  {% endif %}
   <ul>
     {% for cert in certificates %}
     <li class="certificate-entry">
-      <strong>{{ cert.issuer | escape }}</strong> — {{ cert.course | escape }}.
-      <a href="{{ cert.image | relative_url }}" aria-label="View {{ cert.issuer | escape }} certificate for {{ cert.course | escape }}">View {{ cert.credential | replace: "Certificate", "certificate" | escape }}</a>
+      <a href="{{ cert.image | relative_url }}" aria-label="View {{ cert.issuer | escape }} certificate for {{ cert.course | escape }}">{{ cert.course | escape }}</a>
+      <span class="certificate-meta"><strong>{{ cert.issuer | escape }}</strong> · {{ cert.credential | escape }}</span>
     </li>
     {% endfor %}
   </ul>
-  {% if latest %}
-  <a class="certificate-thumbnail" href="{{ latest.image | relative_url }}">
-    <img src="{{ latest.thumbnail | default: latest.image | relative_url }}" alt="Enlarge the latest certificate from {{ latest.issuer | escape }} for {{ latest.course | escape }}" width="660" height="510" loading="lazy" decoding="async">
-  </a>
-  {% endif %}
 </div>
 
 # 💬 Contact {#contact}
