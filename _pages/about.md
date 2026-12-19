@@ -28,7 +28,7 @@ I combine computational analyses with experimental approaches to investigate gen
 
 {% assign certificates = site.data.certificates | sort: "date" | reverse -%}
 {% for cert in certificates -%}
-- **{{ cert.date | date: "%B %-d, %Y" }}** — [{{ cert.issuer | escape }} {{ cert.credential | escape }}]({{ cert.image | relative_url }}) for *{{ cert.course | escape }}*.
+- [{{ cert.issuer | escape }} {{ cert.credential | escape }}]({{ cert.image | relative_url }}) for *{{ cert.course | escape }}*.
 
 {% endfor -%}
 
@@ -72,7 +72,7 @@ This review examines how endogenous retroviruses regulate development and immuni
   <div>
     <strong>{{ cert.course | escape }}</strong>
     <p class="paper-links">
-      <span>{{ cert.issuer | escape }} · <time datetime="{{ cert.date }}">{{ cert.date | date: "%B %-d, %Y" }}</time></span>
+      <span>{{ cert.issuer | escape }}</span>
       <a href="{{ cert.image | relative_url }}" aria-label="View {{ cert.issuer | escape }} certificate for {{ cert.course | escape }}">View {{ cert.credential | replace: "Certificate", "certificate" | escape }}</a>
     </p>
   </div>
