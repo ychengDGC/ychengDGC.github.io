@@ -1,4 +1,20 @@
 <script src="assets/js/main.min.js"></script>
+<script>
+  $(function () {
+    $('#site-nav .hidden-links').on('click', 'a[href$="#certificates"], a[href$="#news"]', function () {
+      $('#site-nav button').trigger('click');
+    });
+
+    // The same certificate can appear in both News and Certificates.
+    // Show one image, without duplicate gallery slides.
+    $('.certificate-entry a.image-popup').each(function () {
+      var url = this.href;
+      $('a.image-popup').filter(function () {
+        return this.href === url;
+      }).magnificPopup({ type: 'image', closeOnContentClick: true });
+    });
+  });
+</script>
 
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}

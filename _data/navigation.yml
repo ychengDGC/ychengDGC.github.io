@@ -9,5 +9,7 @@ main:
     url: "/#publications"
   - title: "Conferences"
     url: "/#conferences"
+  - title: "Certificates"
+    url: "/#certificates"
   - title: "Contact"
     url: "/#contact"

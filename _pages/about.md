@@ -61,6 +61,16 @@ This review examines how endogenous retroviruses regulate development and immuni
 - **October 30–November 1, 2025** — [19th National Congress on Laboratory Medicine of the Chinese Medical Association](https://cslm2025.sciconf.cn/en/web/index/29935), Jinan, China. **Abstract accepted for written communication.**
 - **August 22–24, 2024** — [18th National Congress on Laboratory Medicine of the Chinese Medical Association](https://cslm2024.sciconf.cn/en/web/index/21477), Hangzhou, China. **Abstract accepted for electronic poster presentation.**
 
+# 📜 Certificates {#certificates}
+
+<div class="certificate-entry">
+  <strong>Nutrition Series: Essential Micronutrients</strong>
+  <p class="paper-links">
+    <span>Stanford Medicine · <time datetime="2026-12-18">December 18, 2026</time></span>
+    <a href="/images/stanford-cme-micronutrients-2026.png">View CME certificate</a>
+  </p>
+</div>
+
 # 💬 Contact {#contact}
 
 Find my publications on [Google Scholar](https://scholar.google.com/citations?user=MpW5U2EAAAAJ&hl=en), or visit my [GitHub profile](https://github.com/ychengDGC).
