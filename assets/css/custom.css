@@ -14,24 +14,19 @@ html { scroll-behavior: smooth; }
 .paper-box .paper-box-text p { margin-bottom: .75em; }
 .show_paper_citations { color: #626c79; font-size: .87em; }
 #news, #certificates { scroll-margin-top: 20px; }
-.certificate-entry strong { display: block; text-wrap: balance; }
-.certificate-entry + .certificate-entry {
-  margin-top: 1em;
-  padding-top: 1em;
-  border-top: 1px solid #edf0f4;
-}
-.certificate-entry .paper-links { margin: .4em 0 0; }
-.certificate-latest {
+.certificate-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(180px, 24%, 222px);
-  align-items: center;
-  gap: 1.6em;
+  grid-template-columns: minmax(0, 1fr) clamp(148px, 18%, 180px);
+  align-items: start;
+  gap: 1.2em;
 }
+.certificate-list ul { margin: 0; }
+.certificate-entry a { white-space: nowrap; }
 .certificate-thumbnail { display: block; cursor: zoom-in; }
 .certificate-thumbnail img { display: block; width: 100%; height: auto; }
 @media (max-width: 650px) {
-  .certificate-latest { grid-template-columns: 1fr; gap: 1em; }
-  .certificate-thumbnail { width: min(100%, 244px); justify-self: center; }
+  .certificate-list { grid-template-columns: 1fr; gap: .5em; }
+  .certificate-thumbnail { width: min(100%, 220px); justify-self: center; }
 }
 .site-footer { border-top: 1px solid #edf0f4; margin-top: 2.5em; padding-top: 1em; color: #7a8288; font-size: .8em; }
 a:focus-visible, button:focus-visible { outline: 2px solid #224b8d; outline-offset: 4px; }
