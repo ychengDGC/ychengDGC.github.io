@@ -26,7 +26,7 @@ I combine computational analyses with experimental approaches to investigate gen
 
 # 🔥 News {#news}
 
-- **December 18, 2026** — I received a [Stanford Medicine CME certificate](/images/stanford-cme-micronutrients-2026.png) for *Nutrition Series: Essential Micronutrients*.
+- **December 18, 2026** — [Stanford Medicine CME Certificate](/images/stanford-cme-micronutrients-2026.png) for *Nutrition Series: Essential Micronutrients*.
 
 - **March 2026** — 🎉 Our review on endogenous retroviruses was published online in *BBA – Reviews on Cancer*. [Read the paper](https://doi.org/10.1016/j.bbcan.2026.189574).
 
