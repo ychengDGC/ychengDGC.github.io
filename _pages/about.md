@@ -26,7 +26,11 @@ I combine computational analyses with experimental approaches to investigate gen
 
 # 🔥 News {#news}
 
-- **December 18, 2026** — [Stanford Medicine CME Certificate](/images/stanford-cme-micronutrients-2026.png) for *Nutrition Series: Essential Micronutrients*.
+{% assign certificates = site.data.certificates | sort: "date" | reverse -%}
+{% for cert in certificates -%}
+- **{{ cert.date | date: "%B %-d, %Y" }}** — [{{ cert.issuer | escape }} {{ cert.credential | escape }}]({{ cert.image | relative_url }}) for *{{ cert.course | escape }}*.
+
+{% endfor -%}
 
 - **March 2026** — 🎉 Our review on endogenous retroviruses was published online in *BBA – Reviews on Cancer*. [Read the paper](https://doi.org/10.1016/j.bbcan.2026.189574).
 
@@ -63,13 +67,22 @@ This review examines how endogenous retroviruses regulate development and immuni
 
 # 📜 Certificates {#certificates}
 
-<div class="certificate-entry">
-  <strong>Nutrition Series: Essential Micronutrients</strong>
-  <p class="paper-links">
-    <span>Stanford Medicine · <time datetime="2026-12-18">December 18, 2026</time></span>
-    <a href="/images/stanford-cme-micronutrients-2026.png">View CME certificate</a>
-  </p>
+{% for cert in certificates %}
+<div class="certificate-entry{% if forloop.first %} certificate-latest{% endif %}">
+  <div>
+    <strong>{{ cert.course | escape }}</strong>
+    <p class="paper-links">
+      <span>{{ cert.issuer | escape }} · <time datetime="{{ cert.date }}">{{ cert.date | date: "%B %-d, %Y" }}</time></span>
+      <a href="{{ cert.image | relative_url }}" aria-label="View {{ cert.issuer | escape }} certificate for {{ cert.course | escape }}">View {{ cert.credential | replace: "Certificate", "certificate" | escape }}</a>
+    </p>
+  </div>
+  {% if forloop.first %}
+  <a class="certificate-thumbnail" href="{{ cert.image | relative_url }}">
+    <img src="{{ cert.thumbnail | default: cert.image | relative_url }}" alt="Enlarge the latest certificate from {{ cert.issuer | escape }} for {{ cert.course | escape }}" width="660" height="510" loading="lazy" decoding="async">
+  </a>
+  {% endif %}
 </div>
+{% endfor %}
 
 # 💬 Contact {#contact}
 

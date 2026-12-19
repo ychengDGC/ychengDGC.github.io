@@ -1,0 +1,14 @@
+# Add each certificate once. Use a quoted YYYY-MM-DD date and a full-size image.
+# Only the newest entry shows a thumbnail. Its image is the fallback if thumbnail is omitted.
+- date: "2026-12-19"
+  issuer: "Penn Medicine"
+  credential: "CME Certificate"
+  course: "Clinical Considerations in the Approach to Substance Use Disorders in the Hospital and Outpatient Setting-EM"
+  image: "/images/penn-medicine-cme-substance-use-disorders-2026.png"
+  thumbnail: "/images/penn-medicine-cme-substance-use-disorders-2026-thumb.png"
+
+- date: "2026-12-18"
+  issuer: "Stanford Medicine"
+  credential: "CME Certificate"
+  course: "Nutrition Series: Essential Micronutrients"
+  image: "/images/stanford-cme-micronutrients-2026.png"
